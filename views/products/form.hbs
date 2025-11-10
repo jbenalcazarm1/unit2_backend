@@ -1,0 +1,48 @@
+<div class="form-container">
+    <h2>{{title}}</h2>
+
+    {{#if errors}}
+    <div class="error-messages">
+        <ul>
+            {{#each errors}}
+            <li>{{this.msg}}</li>
+            {{/each}}
+        </ul>
+    </div>
+    {{/if}}
+
+    <form 
+        action="{{#if editing}}/products/{{product._id}}/update{{else}}/products{{/if}}" 
+        method="POST" 
+        enctype="multipart/form-data"
+    >
+        <div class="form-group">
+            <label for="nombre">Nombre del Producto</label>
+            <input type="text" id="nombre" name="nombre" value="{{product.nombre}}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="precio">Precio</label>
+            <input type="number" id="precio" name="precio" value="{{product.precio}}" step="0.01" required>
+        </div>
+
+        <div class="form-group">
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" name="descripcion" rows="4">{{product.descripcion}}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="imagen">Imagen del Producto</label>
+            <input type="file" id="imagen" name="imagen" accept="image/*">
+            {{#if product.imagen}}
+                <p>Imagen actual:</p>
+                <img src="{{product.imagen}}" alt="Imagen actual" class="product-preview">
+            {{/if}}
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">{{#if editing}}Actualizar Producto{{else}}Crear Producto{{/if}}</button>
+            <a href="/products" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>

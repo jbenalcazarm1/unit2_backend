@@ -5,12 +5,12 @@ const asyncHandler = require("express-async-handler"); // Para manejo de errores
 
 // Mostrar vista de Login
 exports.renderLogin = (req, res) => {
-  res.render("auth/login", { layout: "authLayout" }); // Asumiendo un layout simple
+  res.render("auth/login");
 };
 
 // Mostrar vista de Registro
 exports.renderRegister = (req, res) => {
-  res.render("auth/register", { layout: "authLayout" });
+  res.render("auth/register");
 };
 
 // Manejar Registro
@@ -19,7 +19,6 @@ exports.handleRegister = asyncHandler(async (req, res) => {
   if (!errors.isEmpty()) {
     // Manejar errores de validación
     return res.status(400).render("auth/register", {
-      layout: "authLayout",
       errors: errors.array(),
       data: req.body,
     });
@@ -30,7 +29,6 @@ exports.handleRegister = asyncHandler(async (req, res) => {
 
   if (existingUser) {
     return res.status(400).render("auth/register", {
-      layout: "authLayout",
       errors: [{ msg: "El nombre de usuario ya existe" }],
       data: req.body,
     });
@@ -48,7 +46,6 @@ exports.handleLogin = asyncHandler(async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
     return res.status(400).render("auth/login", {
-      layout: "authLayout",
       errors: errors.array(),
       data: req.body,
     });
@@ -59,7 +56,6 @@ exports.handleLogin = asyncHandler(async (req, res) => {
 
   if (!user || !(await user.comparePassword(password))) {
     return res.status(401).render("auth/login", {
-      layout: "authLayout",
       errors: [{ msg: "Credenciales inválidas" }],
       data: req.body,
     });

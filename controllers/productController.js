@@ -13,7 +13,10 @@ exports.getAllProducts = asyncHandler(async (req, res) => {
 
 // [GET] Mostrar formulario de creación
 exports.renderNewProductForm = (req, res) => {
-  res.render("products/form", { title: "Nuevo Producto" });
+  res.render("products/form", {
+    title: "Nuevo Producto",
+    user: req.session.user,
+  });
 };
 
 // [POST] Crear producto
@@ -24,6 +27,7 @@ exports.createProduct = asyncHandler(async (req, res) => {
       title: "Nuevo Producto",
       errors: errors.array(),
       product: req.body,
+      user: req.session.user,
     });
   }
 
@@ -49,6 +53,7 @@ exports.renderEditProductForm = asyncHandler(async (req, res) => {
   res.render("products/form", {
     title: "Editar Producto",
     product,
+    user: req.session.user,
     editing: true,
   });
 });
@@ -62,6 +67,7 @@ exports.updateProduct = asyncHandler(async (req, res) => {
       title: "Editar Producto",
       errors: errors.array(),
       product: { ...req.body, _id: id },
+      user: req.session.user,
       editing: true,
     });
   }

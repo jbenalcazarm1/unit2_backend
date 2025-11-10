@@ -6,6 +6,10 @@ const {
   validateLogin,
   validateRegistration,
 } = require("../middleware/validationMiddleware"); // Tarea 8
+const { setAuthLayout } = require("../middleware/layoutMiddleware");
+
+// Aplicar un layout específico para todas las rutas de autenticación
+router.use(setAuthLayout);
 
 // [GET] /auth/login - Mostrar formulario de login
 router.get("/login", authController.renderLogin);

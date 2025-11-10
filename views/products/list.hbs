@@ -1,0 +1,41 @@
+<div class="product-list-header">
+    <h1>Catálogo de Productos</h1>
+    <a href="/products/new" class="btn btn-primary">Añadir Nuevo Producto</a>
+</div>
+
+{{#if products.length}}
+    <table class="product-table">
+        <thead>
+            <tr>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each products}}
+            <tr>
+                <td>
+                    <img src="{{this.imagen}}" alt="{{this.nombre}}" class="product-thumbnail" onerror="this.style.display='none'">
+                </td>
+                <td>{{this.nombre}}</td>
+                <td>${{this.precio}}</td>
+                <td>{{this.descripcion}}</td>
+                <td class="product-actions">
+                    <a href="/products/{{this._id}}/edit" class="btn btn-secondary">Editar</a>
+                    <form action="/products/{{this._id}}/delete" method="POST" style="display: inline;">
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('¿Estás seguro de que quieres eliminar este producto?');">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+{{else}}
+    <div class="no-products">
+        <p>Aún no hay productos en la tienda.</p>
+        <p>¡Sé el primero en añadir uno!</p>
+    </div>
+{{/if}}

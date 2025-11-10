@@ -1,0 +1,19 @@
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="/products" class="nav-logo">MiTienda</a>
+        <ul class="nav-menu">
+            {{#if user}}
+                <li class="nav-item">
+                    <a href="/products" class="nav-link">Productos</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/chat" class="nav-link">Chat</a>
+                </li>
+                <li class="nav-item">
+                    <span class="nav-user">Hola, {{user.username}}</span>
+                    <a href="/auth/logout" class="nav-link btn-logout">Salir</a>
+                </li>
+            {{/if}}
+        </ul>
+    </div>
+</nav>
